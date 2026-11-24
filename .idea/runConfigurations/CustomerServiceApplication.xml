@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="CustomerServiceApplication" type="Application" factoryName="Application">
+    <option name="ALTERNATIVE_JRE_PATH" value="C:\Users\callm\.jdks\openjdk-21.0.1" />
+    <envs>
+      <env name="DB_URL" value="jdbc:mysql://127.0.0.1:3306/customer_lookup" />
+      <env name="DB_USERNAME" value="Shungz" />
+      <env name="DB_PASSWORD" value="Not@nIndian12" />
+    </envs>
+    <option name="MAIN_CLASS_NAME" value="org.microservices.customer.CustomerServiceApplication" />
+    <module name="customer-serice.main" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
