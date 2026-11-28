@@ -1,6 +1,7 @@
 package org.microservices.customer.repository;
 
 import org.microservices.customer.model.Customer;
+import org.microservices.customer.model.CustomerStatusSummary;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -91,6 +92,27 @@ public class CustomerRepository {
                 sql,
                 this::mapCustomer,
                 cutoff
+        );
+    }
+
+    public List<CustomerStatusSummary> getSummaryStatus(){
+
+        String sql= """
+                SELECT
+                    stats,
+                    COUNT(*) AS customer_count
+                FROM customers
+                GROUP BY stats
+                ORDER BY stats
+                """;
+
+        return jdbcTemplate.query(
+                sql,
+                (resultSet, rowNum) ->
+                        new CustomerStatusSummary(
+                                resultSet.getString("stats"),
+                                resultSet.getLong("customer_count")
+                        )
         );
     }
 

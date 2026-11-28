@@ -1,6 +1,7 @@
 package org.microservices.customer;
 
 import org.microservices.customer.model.Customer;
+import org.microservices.customer.model.CustomerStatusSummary;
 import org.microservices.customer.service.CustomerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,6 +36,11 @@ public class CustomerController {
         List<Customer> customers= customerService.searchCustomers(status, email);
 
         return ResponseEntity.ok(customers);
+    }
+
+    @GetMapping("/status-summary")
+    public List<CustomerStatusSummary> getCustomerStatusSummary(){
+        return customerService.getCustomerStatusSummary();
     }
 
     @GetMapping("/attention-candidates")
