@@ -54,7 +54,7 @@ class CustomerApiContractTest {
         mvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
                 .andExpect(
-                        jsonPath("$.info.title").value("Customer Service API")
+                        jsonPath("$.info.title").value("Customer Service API - INVALID")
                 )
                 .andExpect(
                         jsonPath("$.paths['/customers'].get").exists()
