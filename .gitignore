@@ -46,3 +46,5 @@ bin/
 /.env.*
 !/.env.example
 /.secrets/
+# Keep this machine-specific run configuration local.
+/.idea/runConfigurations/CustomerServiceApplication.xml
